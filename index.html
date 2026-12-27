@@ -428,4 +428,22 @@ function checkBattleFrame(){const token=++battleLoadToken;if($('territoryHost').
 battleFrame.addEventListener('load',()=>{if(!$('territoryHost').hidden)checkBattleFrame()});
 const checkedLaunch=$('launch').onclick;$('launch').onclick=function(){checkedLaunch();if(!$('territoryHost').hidden)checkBattleFrame()};
 const checkedVerified=$('launchVerified').onclick;$('launchVerified').onclick=function(){checkedVerified();if(!$('territoryHost').hidden)checkBattleFrame()};
-</script></body></html>
+</script><script>
+/* Lily's Teaching Studio에서 보낸 문제 받기: index.html#lily={"t":제목,"q":[[질문,정답]]} */
+(function(){
+function receive(){
+ const m=/^#lily=(.+)$/.exec(location.hash);if(!m)return;
+ const el=id=>document.getElementById(id);
+ try{
+  const d=JSON.parse(decodeURIComponent(m[1]));
+  const lines=d.q.slice(0,100).map(x=>[x[0],x[1]].map(v=>String(v??'').replace(/[|\r\n]+/g,' ').trim())).filter(x=>x[0]&&x[1]).map(x=>x.join(' | ')+' | 10');
+  if(!lines.length)throw 0;
+  el('pasteText').value=lines.join('\n');el('pasteApply').onclick();el('pasteText').value='';
+  el('title').value=String(d.t||'').slice(0,80);
+  el('message').textContent="Lily's Teaching Studio에서 "+lines.length+"문제를 가져왔어요.";
+ }catch(e){el('message').textContent='보낸 문제를 읽지 못했어요. "질문·정답 직접 입력"에 붙여넣어 주세요.'}
+}
+receive();addEventListener('hashchange',receive);
+})();
+</script>
+</body></html>
